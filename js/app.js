@@ -32,8 +32,7 @@ const dom = {
   modalOkBtn: document.getElementById("modal-ok-btn")
 };
 
-/**
- */
+
 function setUiState({ loading = false, error = "", empty = false }) {
   dom.loadingState.classList.toggle("is-hidden", !loading);
   dom.emptyState.classList.toggle("is-hidden", !empty);
@@ -46,8 +45,7 @@ function setUiState({ loading = false, error = "", empty = false }) {
   }
 }
 
-/**
- */
+
 async function fetchCharactersList(page = 1, name = "") {
   const params = new URLSearchParams({ page: String(page) });
   if (name.trim()) {
@@ -81,8 +79,7 @@ async function fetchCharactersList(page = 1, name = "") {
   return data;
 }
 
-/**
- */
+
 async function fetchCharacterDetail(id) {
   const detailUrl = `${url}/character/${id}`;
 
@@ -100,8 +97,7 @@ async function fetchCharacterDetail(id) {
   return detailData;
 }
 
-/**
- */
+
 function createCharacterCard(character) {
   const card = document.createElement("article");
   card.className = "card character-card";
@@ -157,8 +153,7 @@ function createCharacterCard(character) {
   return card;
 }
 
-/**
- */
+
 function renderCharactersGrid(characters) {
   dom.grid.innerHTML = "";
   const fragment = document.createDocumentFragment();
@@ -176,8 +171,7 @@ function updatePaginationControls() {
   dom.nextPageBtn.disabled = state.currentPage >= state.totalPages;
 }
 
-/**
- */
+
 async function openCharacterModal(id) {
   dom.modal.classList.add("is-active");
   dom.modalTitle.textContent = "Cargando detalle...";
@@ -205,8 +199,7 @@ function closeCharacterModal() {
   dom.modal.classList.remove("is-active");
 }
 
-/**
- */
+
 async function loadCharacters() {
   dom.grid.innerHTML = "";
   setUiState({ loading: true, error: "", empty: false });
