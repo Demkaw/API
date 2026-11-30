@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personajes de Rick and Morty | LAD319</title>
+  <!-- Bulma CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Encabezado -->
+  <section class="hero is-dark is-small">
+    <div class="hero-body">
+      <div class="container">
+        <h1 class="title has-text-white">Compendio de Personajes — Rick and Morty</h1>
+        <p class="subtitle has-text-grey-light">
+          Actividad 6 
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <main class="section">
+    <div class="container">
+      <!-- Controles: Buscador y Páginas -->
+      <div class="box mb-5">
+        <form id="search-form" class="field is-grouped is-grouped-multiline">
+          <div class="control is-expanded">
+            <input
+              id="search-input"
+              class="input"
+              type="text"
+              placeholder="Buscar personaje por nombre (ej. Rick, Morty, Summer)..."
+              aria-label="Buscar personaje por nombre"
+            />
+          </div>
+          <div class="control">
+            <button type="submit" class="button is-primary">Buscar</button>
+          </div>
+          <div class="control">
+            <button type="button" id="clear-btn" class="button is-light">Limpiar</button>
+          </div>
+        </form>
+
+        <div class="level is-mobile mt-4">
+          <div class="level-left">
+            <button id="prev-page-btn" class="button is-small is-link is-outlined mr-2" disabled>
+              ← Anterior
+            </button>
+            <button id="next-page-btn" class="button is-small is-link is-outlined" disabled>
+              Siguiente →
+            </button>
+          </div>
+          <div class="level-right">
+            <span id="page-info" class="tag is-info is-light">Página 1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado de carga -->
+      <div id="loading-state" class="notification is-info is-light is-hidden">
+        <div class="is-flex is-align-items-center">
+          <span class="loader mr-3"></span>
+          <span>Cargando personajes desde la API...</span>
+        </div>
+      </div>
+
+      <!-- Estado de error -->
+      <div id="error-state" class="notification is-danger is-hidden" role="alert">
+        <button id="close-error-btn" class="delete" aria-label="Cerrar error"></button>
+        <p id="error-message">Ocurrió un error al consultar la API.</p>
+      </div>
+
+      <!-- Estado sin resultados -->
+      <div id="empty-state" class="notification is-warning is-light is-hidden">
+        No se encontraron personajes que coincidan con tu búsqueda.
+      </div>
+
+      <!-- Grid Bulma: 2 columnas en móvil, 4 en escritorio -->
+      <div id="characters-grid" class="grid fixed-grid has-2-cols-mobile has-4-cols-desktop"></div>
+    </div>
+  </main>
+
+  <!-- Modal de detalle  -->
+  <div id="detail-modal" class="modal">
+    <div id="modal-backdrop" class="modal-background"></div>
+    <div class="modal-card">
+      <header class="modal-card-head">
+        <p id="modal-title" class="modal-card-title">Detalle del personaje</p>
+        <button id="close-modal-btn" class="delete" aria-label="Cerrar modal"></button>
+      </header>
+      <section id="modal-body" class="modal-card-body"></section>
+      <footer class="modal-card-foot">
+        <button id="modal-ok-btn" class="button is-link">Cerrar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Footer  -->
+  <footer class="footer">
+    <div class="content has-text-centered">
+      <p>
+        Desarrollado por <strong>Dem Vázquez</strong> · Materia LAD319 (Ingeniería en Animación Digital).
+      </p>
+      <p>
+        creditos a la API utilizada:
+        <a href="https://rickandmortyapi.com/" target="_blank" rel="noopener noreferrer">
+          The Rick and Morty API
+        </a>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

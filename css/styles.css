@@ -1,0 +1,43 @@
+.character-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.character-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.5em 1em -0.125em rgba(10, 10, 10, 0.15);
+}
+
+.character-card .card-content {
+  flex: 1;
+}
+
+.character-card .card-image img {
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+}
+
+.loader {
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-top-color: #3273dc;
+  border-radius: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.modal-detail-img {
+  max-width: 220px;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto 1rem;
+}
